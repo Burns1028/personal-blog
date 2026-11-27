@@ -18,31 +18,21 @@ body[data-route] .wordmark {
   color: #a8a5a0;
 }
 
-body[data-route] .wordmark__text {
-  display: inline-block;
+body[data-route] .wordmark__signature {
+  display: block;
+  width: clamp(88px, 5vw, 100px);
+  flex: 0 0 auto;
   color: #b98531;
-  font-family:
-    "Snell Roundhand",
-    "Apple Chancery",
-    "Segoe Script",
-    "Brush Script MT",
-    cursive;
-  font-size: clamp(24px, 1.45vw, 30px);
-  font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: 0.005em;
-  text-shadow: 0 0 14px rgba(185, 133, 48, 0.1);
-  transform: translateY(1px) rotate(-2deg);
-  transform-origin: left center;
+  filter: drop-shadow(0 0 7px rgba(185, 133, 48, 0.1));
   transition:
     color 180ms ease,
-    text-shadow 180ms ease;
+    filter 180ms ease;
 }
 
-body[data-route] .wordmark:hover .wordmark__text,
-body[data-route] .wordmark:focus-visible .wordmark__text {
+body[data-route] .wordmark:hover .wordmark__signature,
+body[data-route] .wordmark:focus-visible .wordmark__signature {
   color: #d2a04b;
-  text-shadow: 0 0 18px rgba(201, 146, 55, 0.18);
+  filter: drop-shadow(0 0 9px rgba(201, 146, 55, 0.18));
 }
 
 body[data-route] .site-nav {
@@ -219,8 +209,8 @@ body[data-route].is-paper .site-nav a[aria-current="page"] {
     margin: 0;
   }
 
-  body[data-route] .wordmark__text {
-    font-size: 23px;
+  body[data-route] .wordmark__signature {
+    width: 84px;
   }
 
   body[data-route] .site-nav {
@@ -259,4 +249,5 @@ body[data-route].is-paper .site-nav a[aria-current="page"] {
     left: 0;
   }
 }
+
 

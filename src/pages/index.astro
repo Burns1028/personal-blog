@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CosmicField from "../components/CosmicField.astro";
 import HomeOrrery from "../components/HomeOrrery.astro";
+import BurnsSignature from "../components/BurnsSignature.astro";
 import { contacts } from "../data/site";
 ---
 
@@ -53,7 +54,9 @@ import { contacts } from "../data/site";
                   ></i>
                 </span>
                 <span class="term-name__line term-name__line--signature">
-                  <span class="term-signature" data-typewriter-signature>Burns</span>
+                  <span class="term-signature" data-typewriter-signature>
+                    <BurnsSignature class="term-signature__mark" />
+                  </span>
                   <i
                     class="term-typewriter-caret"
                     data-typewriter-signature-caret
@@ -305,9 +308,10 @@ import { contacts } from "../data/site";
       const typewriterElement = typewriter;
       typewriterElement.dataset.typewriterReady = "true";
       const characters = Array.from(typewriterText);
+      const signatureLength = Array.from(typewriterSignatureText).length;
       const signatureStart = Math.max(
         0,
-        characters.length - Array.from(typewriterSignatureText).length,
+        characters.length - signatureLength,
       );
       let index = 0;
       const renderTypewriter = (visibleCharacters: string[]) => {
@@ -315,9 +319,14 @@ import { contacts } from "../data/site";
           typewriterPrefix.textContent = visibleCharacters
             .slice(0, signatureStart)
             .join("");
-          typewriterSignature.textContent = visibleCharacters
-            .slice(signatureStart)
-            .join("");
+          // Reveal the signature without replacing its SVG paths.
+          const signatureProgress =
+            visibleCharacters.slice(signatureStart).length /
+            Math.max(1, signatureLength);
+          typewriterSignature.style.setProperty(
+            "--signature-progress",
+            String(signatureProgress),
+          );
           const isTypingSignature = visibleCharacters.length > signatureStart;
           if (typewriterPrefixCaret) {
             typewriterPrefixCaret.hidden = isTypingSignature;
@@ -463,3 +472,4 @@ import { contacts } from "../data/site";
 
   </script>
 </BaseLayout>
+

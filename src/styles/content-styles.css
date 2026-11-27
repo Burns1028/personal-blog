@@ -2245,8 +2245,6 @@ body[data-route="/"] .home-hero__copy h1 .term-signature {
   margin: 0 0 0 -0.02em;
   color: #c58e34;
   font-size: 1.12em;
-  line-height: 0.72;
-  letter-spacing: 0.006em;
   transform: rotate(-1.4deg);
 }
 
@@ -4283,4 +4281,5 @@ html[data-artifact-navigating] .term-typewriter-caret {
     opacity: 1;
   }
 }
+
 

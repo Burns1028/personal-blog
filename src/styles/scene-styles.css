@@ -3779,20 +3779,20 @@ body[data-route="/"] .site-footer {
 
 .home-hero__copy h1 .term-signature {
   display: inline-block;
+  width: calc(2.8em * var(--signature-progress, 1));
+  height: 0.91em;
   margin-left: 0.08em;
+  overflow: hidden;
   color: #bd8730;
-  font-family:
-    "Snell Roundhand",
-    "Segoe Script",
-    "Brush Script MT",
-    cursive;
   font-size: 1.12em;
-  font-weight: 400;
-  line-height: 0.72;
-  letter-spacing: 0.005em;
-  text-shadow: 0 0 16px rgba(183, 132, 46, 0.12);
+  line-height: 0;
+  filter: drop-shadow(0 0 16px rgba(183, 132, 46, 0.12));
   transform: translateY(0.03em) rotate(-2deg);
   transform-origin: left center;
+}
+
+.home-hero__copy h1 .term-signature__mark {
+  width: 2.8em;
 }
 
 .js .home-hero__copy h1 .term-name[data-typewriter]:not(
@@ -6052,4 +6052,5 @@ body[data-route="/projects"] .site-nav a[aria-current="page"] {
     width: 43%;
   }
 }
+
 

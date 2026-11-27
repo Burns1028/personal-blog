@@ -1,0 +1,30 @@
+---
+import signature from "../assets/burns-signature.svg?raw";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class:list={["burns-signature", className]}
+  aria-hidden="true"
+  set:html={signature}
+/>
+
+<style>
+  .burns-signature {
+    display: inline-block;
+    width: 100px;
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .burns-signature :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { nav, site } from "../data/site";
 import { homeOrreryAssets } from "../data/home-orrery-assets";
+import BurnsSignature from "../components/BurnsSignature.astro";
 import globalStyles from "../styles/global.css?url";
 import writingShellStyles from "../styles/writing-shell.css?url";
 
@@ -104,7 +105,7 @@ const artifactForRoute: Record<string, "document" | "repo" | "idea"> = {
 
     <header class="site-header">
       <a class="wordmark" href="/" aria-label={`${site.title} 首页`}>
-        <span class="wordmark__text">Burns</span>
+        <BurnsSignature class="wordmark__signature" />
       </a>
 
       <nav class="site-nav" aria-label="主导航">
@@ -274,3 +275,4 @@ const artifactForRoute: Record<string, "document" | "repo" | "idea"> = {
     </script>
   </body>
 </html>
+
