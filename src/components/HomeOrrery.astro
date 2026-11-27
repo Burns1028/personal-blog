@@ -16,7 +16,10 @@ const destinations = [
     {destinations.map(({ key, href, label, artifact }) => {
       const subject = scene.subjects[key];
       return <a class={`home-celestial home-celestial--${key}`} href={href} aria-label={`进入 ${label}`} data-artifact={artifact} data-celestial-region={subject.region.join(",")}>
-        <img class="home-celestial__poster" src={subject.poster.standard} srcset={`${subject.poster.standard} ${subject.standardWidth}w, ${subject.poster.retina} ${subject.width}w`} sizes={subject.sizes} width={subject.width} height={subject.height} alt="" loading="eager" decoding="async" fetchpriority="high" />
+        <picture>
+          <source type="image/webp" data-motion-src={subject.motion} />
+          <img class="home-celestial__poster" src={subject.poster.standard} srcset={`${subject.poster.standard} ${subject.standardWidth}w, ${subject.poster.retina} ${subject.width}w`} sizes={subject.sizes} width={subject.width} height={subject.height} alt="" loading="eager" decoding="async" fetchpriority="high" />
+        </picture>
         <span class="sr-only">{label}</span>
       </a>;
     })}
@@ -31,16 +34,37 @@ const destinations = [
     const canvas = root.querySelector<HTMLCanvasElement>("[data-celestial-canvas]")!;
     const video = root.querySelector<HTMLVideoElement>("[data-celestial-video]")!;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = matchMedia("(max-width: 767px), (pointer: coarse)");
+    const motionSources = root.querySelectorAll<HTMLSourceElement>("[data-motion-src]");
     const savesData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     let visible = false;
     let settled = document.documentElement.dataset.pageSettled === "true";
     let navigating = false;
     const canPlay = () => visible && settled && !navigating && !document.hidden && !reducedMotion.matches && !savesData;
     const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-celestial-region]")).map((element) => ({ element, region: element.dataset.celestialRegion!.split(",").map(Number) }));
-    const player = createCelestialVideoController(video, canvas, targets, (ready) => {
-      root.toggleAttribute("data-video-ready", ready);
-    });
-    const update = () => { player?.setRunning(canPlay()); };
+    let player: ReturnType<typeof createCelestialVideoController> | undefined;
+    const update = () => {
+      const active = canPlay();
+      for (const source of motionSources) {
+        if (mobile.matches && active) {
+          if (!source.hasAttribute("srcset")) source.srcset = source.dataset.motionSrc!;
+        } else {
+          source.removeAttribute("srcset");
+        }
+      }
+      if (mobile.matches) {
+        player?.destroy();
+        player = undefined;
+        root.removeAttribute("data-video-ready");
+      } else if (active || player) {
+        if (player === undefined) {
+          player = createCelestialVideoController(video, canvas, targets, (ready) => {
+            root.toggleAttribute("data-video-ready", ready);
+          });
+        }
+        player?.setRunning(active);
+      }
+    };
     const retry = () => { if (canPlay()) player?.retry(); };
     const onSettled = () => { settled = true; update(); };
     const onNavigation = () => { navigating = true; update(); };
@@ -59,6 +83,7 @@ const destinations = [
       document.removeEventListener("touchend", retry);
       document.removeEventListener("click", retry);
       reducedMotion.removeEventListener("change", update);
+      mobile.removeEventListener("change", update);
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("pagehide", onPageHide);
     };
@@ -70,6 +95,7 @@ const destinations = [
     document.addEventListener("touchend", retry, { passive: true });
     document.addEventListener("click", retry);
     reducedMotion.addEventListener("change", update);
+    mobile.addEventListener("change", update);
     window.addEventListener("pagehide", onPageHide);
     window.addEventListener("pageshow", onPageShow);
   }

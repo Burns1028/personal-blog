@@ -41,3 +41,17 @@ test("homepage playback is a bounded H.264 asset with a fast-start header", () =
   assert.ok(data.length < 3_200_000, `video uses ${data.length} bytes`);
   assert.ok(data.indexOf(Buffer.from("moov")) < data.indexOf(Buffer.from("mdat")));
 });
+
+test("each mobile celestial has a transparent moving loop in its poster aspect ratio", async () => {
+  for (const [name, { region }] of Object.entries(atlas.subjects)) {
+    const path = asset(`${name}-motion.webp`);
+    const meta = await sharp(path, { animated: true }).metadata();
+    assert.ok(meta.hasAlpha);
+    assert.equal(meta.loop, 0);
+    assert.ok(meta.pages && meta.pages > 1);
+    assert.ok(meta.pageHeight && Math.abs(meta.width / meta.pageHeight - region[2] / region[3]) < 0.02);
+    const frame = (page: number) => sharp(path, { page, pages: 1 }).resize({ width: 64 }).raw().toBuffer();
+    const [first, middle] = await Promise.all([frame(0), frame(Math.floor(meta.pages / 2))]);
+    assert.ok(!first.equals(middle), `${name} needs distinct frames`);
+  }
+});

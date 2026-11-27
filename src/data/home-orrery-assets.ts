@@ -8,6 +8,7 @@ const subject = (name: keyof typeof homeCelestialRegions.subjects, sizes: string
     height: region[3],
     standardWidth: region[2] / 2,
     poster: { standard: `${root}/${name}-${region[2] / 2}.webp`, retina: `${root}/${name}-${region[2]}.webp` },
+    motion: `${root}/${name}-motion.webp`,
     sizes,
   };
 };
